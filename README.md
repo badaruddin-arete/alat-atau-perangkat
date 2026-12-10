@@ -1,6 +1,6 @@
 # Alat atau Perangkat: menimbang benda fokal dengan rubrik terbuka
 
-![tests](https://github.com/badaruddin-arete/alat-atau-perangkat/actions/workflows/tests.yml/badge.svg) [![DOI](https://zenodo.org/badge/github/1452268552.svg)](https://doi.org/10.5281/zenodo.25048787)
+![tests](https://github.com/badaruddin-arete/alat-atau-perangkat/actions/workflows/tests.yml/badge.svg) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25048787.svg)](https://doi.org/10.5281/zenodo.25048787)
 
 Pertanyaan penelitian: apa yang tergeser ketika sebuah praktik dibuat lebih mudah, dan dapatkah pergeseran itu dinilai secara terbuka tanpa mengklaim objektivitas?
 
