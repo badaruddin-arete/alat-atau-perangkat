@@ -15,7 +15,6 @@ authors:
 version: "1.0.0"
 doi: 10.5281/zenodo.25048787
 repository-code: "https://github.com/badaruddin-arete/alat-atau-perangkat"
-repository-code: "https://github.com/badaruddin-arete/alat-atau-perangkat"
 url: "https://github.com/badaruddin-arete/alat-atau-perangkat"
 license: MIT
 keywords:
@@ -25,4 +24,3 @@ keywords:
   - "filsafat teknologi"
   - "rubrik penilaian"
   - "Go"
-doi: 10.5281/zenodo.25048787
