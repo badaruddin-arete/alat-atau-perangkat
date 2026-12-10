@@ -15,9 +15,7 @@ authors:
 version: "1.0.0"
 repository-code: "https://github.com/badaruddin-arete/alat-atau-perangkat"
 url: "https://github.com/badaruddin-arete/alat-atau-perangkat"
-license:
-  - MIT
-  - CC-BY-4.0
+license: MIT
 keywords:
   - "Albert Borgmann"
   - "device paradigm"
