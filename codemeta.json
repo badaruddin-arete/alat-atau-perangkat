@@ -1,0 +1,26 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Alat atau Perangkat",
+  "description": "Rubrik terbuka delapan sumbu, korpus dua belas kasus fiktif, dan program Go untuk menimbang praktik sehari-hari di antara praktik fokal dan perangkat menurut Albert Borgmann. Skor merupakan korpus uji kalibrasi rubrik (simulasi analitis), bukan survei panel manusia empiris. Kode sumber berlisensi MIT; rubrik, korpus, data, laporan, dan dataset berlisensi CC BY 4.0.",
+  "version": "1.0.0",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "M.",
+      "familyName": "Badaruddin",
+      "sameAs": "https://github.com/badaruddin-arete"
+    }
+  ],
+  "codeRepository": "https://github.com/badaruddin-arete/alat-atau-perangkat",
+  "issueTracker": "https://github.com/badaruddin-arete/alat-atau-perangkat/issues",
+  "programmingLanguage": "Go",
+  "runtimePlatform": "Go 1.23+",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "inLanguage": "id",
+  "keywords": ["Albert Borgmann", "device paradigm", "focal practices", "filsafat teknologi", "rubrik penilaian"],
+  "developmentStatus": "active"
+}

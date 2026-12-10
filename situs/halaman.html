@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Data.Judul}}</title>
+<meta name="description" content="Rubrik terbuka delapan sumbu untuk menimbang praktik sehari-hari di antara praktik fokal dan perangkat menurut Albert Borgmann.">
+<meta name="author" content="{{.Data.Penulis}}">
+<style>{{.Gaya}}</style>
+</head>
+<body>
+
+<header class="bilah" id="bilah">
+  <div class="lebar bilah-isi">
+    <p class="modul">ARETE // MODUL 03 · v{{.Data.Versi}}</p>
+    <nav id="navigasi" aria-label="Bagian halaman">
+      <a href="#rubrik"><span>01</span> Rubrik</a>
+      <a href="#sensitivitas"><span>02</span> Sensitivitas</a>
+      <a href="#kasus"><span>03</span> Kasus</a>
+      <a href="#pasangan"><span>04</span> Pasangan</a>
+      <a href="#kalkulator"><span>05</span> Kalkulator</a>
+      <a href="#keterbatasan"><span>06</span> Keterbatasan</a>
+    </nav>
+    <a class="tombol kecil unduh-ringkas" href="alat-atau-perangkat.json" download>JSON ↓</a>
+  </div>
+</header>
+
+<main>
+
+<div class="lebar pembuka">
+  <div class="tesis">
+    <h1>Alat atau Perangkat</h1>
+    <p class="abstrak">Rubrik delapan sumbu untuk menempatkan praktik sehari-hari di antara praktik fokal dan perangkat menurut Albert Borgmann. Setiap skor disertai alasan tertulis yang dapat dibantah, dan setiap kesimpulan diuji terhadap perubahan bobot serta pelepasan sumbu.</p>
+
+    <div class="instrumen" id="instrumen" role="group" aria-label="Instrumen spektrum Borgmann">
+      <div class="spektrum">
+        <ol class="titik-daftar">
+          {{range .Titik}}<li class="titik {{.Klasifikasi}}" style="left: {{letak .Indeks}}; --lajur: {{.Lajur}}"><a href="#kasus-{{.ID}}" data-id="{{.ID}}" title="{{.Nama}}: {{indeks .Indeks}}"><span class="sr">{{.Nama}}, indeks {{indeks .Indeks}}, {{klasifikasi .Klasifikasi}}</span></a></li>
+          {{end}}
+        </ol>
+        <div class="garis" aria-hidden="true">{{range .Garis}}<i{{if .Utama}} class="utama"{{end}} style="left: {{.Letak}}"></i>{{end}}</div>
+      </div>
+      <div class="skala-angka"><span><b>-1.00</b> Praktik Fokal</span><span><b>0.00</b></span><span>Perangkat <b>+1.00</b></span></div>
+      <ul class="legenda">
+        <li><i class="tanda-titik praktik_fokal"></i> Praktik Fokal</li>
+        <li><i class="tanda-titik kasus_batas"></i> Kasus Batas</li>
+        <li><i class="tanda-titik perangkat"></i> Perangkat</li>
+      </ul>
+
+      <div class="telemetri perlu-skrip" hidden>
+        <div class="tel-kepala" aria-live="polite">
+          <p class="tel-nama" id="tel-nama"></p>
+          <p class="tel-indeks" id="tel-indeks"></p>
+        </div>
+        <dl>
+          <div><dt>Klasifikasi</dt><dd id="tel-klas"></dd></div>
+          <div><dt>Golongan</dt><dd id="tel-golongan"></dd></div>
+          <div><dt>Sumbu penentu</dt><dd id="tel-penentu"></dd></div>
+        </dl>
+        <div class="tel-aksi">
+          <button type="button" class="tombol kecil" id="tel-mundur" aria-label="Kasus sebelumnya">◀</button>
+          <button type="button" class="tombol kecil" id="tel-maju" aria-label="Kasus berikutnya">▶</button>
+          <a class="tombol kecil" id="tel-bedah" href="#kasus">Lihat Bedah Kasus ↓</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="spesifikasi" aria-label="Spesifikasi korpus">
+    <table class="spek">
+      <caption>Spesifikasi korpus</caption>
+      <tbody>
+        <tr><th scope="row">Korpus</th><td>{{.Data.Ringkasan.Kasus}} Kasus Kalibrasi</td></tr>
+        <tr><th scope="row">Instrumen</th><td>{{.Data.Ringkasan.Sumbu}} Sumbu Borgmann</td></tr>
+        <tr><th scope="row">Penilai</th><td>{{.Data.Ringkasan.Penilai}} {{if eq .Data.Ringkasan.Penilai 1}}Penilai Tunggal{{else}}Penilai{{end}}</td></tr>
+        <tr><th scope="row">Uji bobot</th><td>{{.Data.Ringkasan.KombinasiBobot}} kombinasi</td></tr>
+        <tr><th scope="row">Lisensi</th><td>MIT / {{.Data.Lisensi}}</td></tr>
+        <tr><th scope="row">Versi</th><td>{{.Data.Versi}}</td></tr>
+      </tbody>
+    </table>
+    <p class="aksi">
+      <a class="tombol utama" href="alat-atau-perangkat.json" download>Unduh Dataset JSON</a>
+      <a class="tombol" href="{{.Data.Repositori}}">Repositori GitHub ↗</a>
+    </p>
+    <p class="catatan-metode">{{.Data.StatusData}}</p>
+  </aside>
+</div>
+
+<section id="rubrik" class="lebar">
+  <div class="judul-seksi">
+    <h2><span class="nomor">01</span> Rubrik delapan sumbu</h2>
+    <p>Skor {{.Data.Skala.Min}} sampai {{.Data.Skala.Maks}} per sumbu. Pada skala posisi, sumbu keterlibatan dibalik sehingga -1.0 selalu kutub praktik fokal dan +1.0 selalu kutub perangkat. Indeks adalah rata-rata delapan posisi tersebut.</p>
+  </div>
+  <div class="gulir">
+    <table class="matriks">
+      <thead>
+        <tr><th scope="col">Kode</th><th scope="col">Sumbu dan pertanyaan</th><th scope="col" class="kutub-fokal">-1.0 (Praktik Fokal)</th><th scope="col" class="kutub-perangkat">+1.0 (Perangkat)</th></tr>
+      </thead>
+      {{range .Kelompok}}
+      <tbody class="{{.Nama}}">
+        <tr class="kepala-kelompok"><th scope="rowgroup" colspan="4">Sumbu {{.Nama}}</th></tr>
+        {{range .Sumbu}}
+        <tr>
+          <th scope="row" class="mono">{{$.Kode .Kode}}</th>
+          <td><b>{{.Nama}}</b> <code>{{.Kode}}</code><br>{{.Pertanyaan}}</td>
+          <td class="sel-kutub">{{($.Kutub .Kode).Fokal}} <span class="mono">skor {{if eq .Kelompok "keterlibatan"}}{{$.Data.Skala.Maks}}{{else}}{{$.Data.Skala.Min}}{{end}}</span></td>
+          <td class="sel-kutub">{{($.Kutub .Kode).Perangkat}} <span class="mono">skor {{if eq .Kelompok "keterlibatan"}}{{$.Data.Skala.Min}}{{else}}{{$.Data.Skala.Maks}}{{end}}</span></td>
+        </tr>
+        {{end}}
+      </tbody>
+      {{end}}
+    </table>
+  </div>
+</section>
+
+<section id="sensitivitas" class="lebar">
+  <div class="judul-seksi">
+    <h2><span class="nomor">02</span> Peringkat dan uji buang satu sumbu</h2>
+    <p>Peringkat 1 berarti paling fokal; indeks yang sama berbagi peringkat. ▲ berarti naik menuju peringkat 1, ▼ berarti turun. Kolom S1 sampai S8 memuat peringkat bila sumbu tersebut dilepas.</p>
+  </div>
+  <div class="segmen perlu-skrip" role="group" aria-label="Lepas satu sumbu" hidden>
+    <button type="button" data-lepas="" aria-pressed="true">Semua Sumbu</button>
+    {{range .Data.Sumbu}}<button type="button" data-lepas="{{.Kode}}" aria-pressed="false" title="{{.Nama}}">Tanpa {{$.Kode .Kode}}</button>
+    {{end}}
+  </div>
+  <ul class="kunci-sumbu">
+    {{range .Data.Sumbu}}<li class="{{.Kelompok}}"><b>{{$.Kode .Kode}}</b> {{.Nama}}</li>
+    {{end}}
+  </ul>
+  <p id="ringkas-lepas" class="status-baris" aria-live="polite"></p>
+  <div class="gulir">
+    <table id="tabel-peringkat">
+      <thead>
+        <tr>
+          <th scope="col">Rank</th><th scope="col">Ubah</th><th scope="col">Kasus</th><th scope="col">Indeks</th><th scope="col" class="kolom-batang"><span class="mono">-1</span><span class="mono">0</span><span class="mono">+1</span></th>
+          {{range .Data.Sumbu}}<th scope="col" data-sumbu="{{.Kode}}" title="Tanpa {{.Nama}}">{{$.Kode .Kode}}</th>{{end}}
+        </tr>
+      </thead>
+      <tbody>
+        {{range .Terurut}}
+        <tr data-id="{{.ID}}" data-peringkat="{{.Peringkat}}" data-indeks="{{.Indeks}}">
+          <td class="peringkat">{{.Peringkat}}</td>
+          <td class="ubah">=</td>
+          <th scope="row"><a href="#kasus-{{.ID}}">{{.Nama}}</a></th>
+          <td class="indeks">{{indeks .Indeks}}</td>
+          <td><span class="diverging" aria-hidden="true"><i class="{{if lt .Indeks 0.0}}negatif{{else}}positif{{end}}" style="left: {{barKiri .Indeks}}; width: {{barLebar .Indeks}}"></i></span></td>
+          {{range .UjiBuangSatuSumbu}}<td data-sumbu="{{.Sumbu}}" data-peringkat="{{.Peringkat}}" data-indeks="{{.Indeks}}"{{if .GolonganBerubah}} class="berubah" title="Golongan menjadi {{.Golongan}}"{{end}}>{{.Peringkat}}{{if .GolonganBerubah}}<span class="sr">, golongan menjadi {{.Golongan}}</span>{{end}}</td>{{end}}
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+  <p class="catatan">Sel berbingkai kuning tembaga menandai pelepasan sumbu yang mengubah golongan kasus.</p>
+</section>
+
+<section id="kasus" class="lebar">
+  <div class="judul-seksi">
+    <h2><span class="nomor">03</span> Dua belas kasus dan alasan yang dapat dibantah</h2>
+    <p>Praktik Fokal dan Perangkat ditentukan oleh tanda indeks. Kasus Batas adalah kasus bergolongan “di tengah”, atau yang golongannya bertahan pada kurang dari {{persen .Data.AmbangStabil}} kombinasi bobot.</p>
+  </div>
+  <div class="kendali perlu-skrip" hidden>
+    <div class="segmen" role="group" aria-label="Saring menurut klasifikasi">
+      <button type="button" data-saring="" aria-pressed="true">Semua</button>
+      <button type="button" data-saring="praktik_fokal" aria-pressed="false">Praktik Fokal</button>
+      <button type="button" data-saring="kasus_batas" aria-pressed="false">Kasus Batas</button>
+      <button type="button" data-saring="perangkat" aria-pressed="false">Perangkat</button>
+    </div>
+    <input type="search" id="cari" placeholder="Cari nama, kisah, atau alasan" aria-label="Cari kasus" autocomplete="off">
+    <p class="mono" id="jumlah-tampil" aria-live="polite"></p>
+  </div>
+  <p id="kosong" class="catatan" hidden>Tidak ada kasus yang cocok. Kosongkan pencarian atau pilih “Semua”.</p>
+
+  <div class="daftar-kasus">
+  {{range $k := .Terurut}}
+    <article class="kasus {{$k.Klasifikasi}}" id="kasus-{{$k.ID}}" data-klasifikasi="{{$k.Klasifikasi}}">
+      <header>
+        <h3>{{$k.Nama}}</h3>
+        <p class="indeks-kasus">{{indeks $k.Indeks}}</p>
+      </header>
+      <ul class="lencana">
+        <li class="klas">{{klasifikasi $k.Klasifikasi}}</li>
+        <li>{{$k.Golongan}}</li>
+        <li>{{len $k.SumbuPenentuGolongan}} sumbu penentu</li>
+        {{if $k.Penguji}}<li>kasus penguji</li>{{end}}
+      </ul>
+      <p class="kisah">{{$k.Kisah}}</p>
+
+      <ol class="mini" aria-label="Skor delapan sumbu">
+        {{range $k.Skor}}<li class="{{$.KelompokSumbu .Sumbu}}" data-sumbu="{{.Sumbu}}" title="{{$.Sumbu .Sumbu}}"><span class="tiang"><i style="height: {{tinggi (index .Mentah 0).Skor}}"></i></span><b>{{$.Kode .Sumbu}}</b><span class="nilai">{{(index .Mentah 0).Skor}}</span></li>
+        {{end}}
+      </ol>
+
+      <div class="gulir">
+        <table class="skor{{if gt (len $k.HasilPenilai) 1}} banyak{{end}}">
+          <caption class="sr">Alasan per sumbu untuk {{$k.Nama}}</caption>
+          <thead>
+            <tr><th scope="col">Sumbu</th>{{if gt (len $k.HasilPenilai) 1}}{{range $k.HasilPenilai}}<th scope="col">{{.Penilai}}</th>{{end}}<th scope="col">Median</th><th scope="col">Rentang</th>{{else}}<th scope="col">Skor</th>{{end}}<th scope="col">Alasan yang dapat dibantah</th></tr>
+          </thead>
+          <tbody>
+            {{range $s := $k.Skor}}
+            <tr data-sumbu="{{$s.Sumbu}}">
+              <th scope="row"><span class="mono">{{$.Kode $s.Sumbu}}</span> {{$.Sumbu $s.Sumbu}}</th>
+              {{range $s.Mentah}}<td class="angka">{{.Skor}}</td>{{end}}
+              {{if gt (len $k.HasilPenilai) 1}}<td class="angka">{{angka $s.Median}}</td><td class="angka">{{if $s.Rentang}}{{$s.Rentang}}{{else}}-{{end}}</td>{{end}}
+              <td class="alasan">{{if gt (len $s.Mentah) 1}}{{range $s.Mentah}}<p><b>{{.Penilai}}:</b> {{.Alasan}}</p>{{end}}{{else}}{{(index $s.Mentah 0).Alasan}}{{end}}</td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+
+      <dl class="rinci">
+        <div><dt>Sumbu penentu golongan</dt><dd>{{$.Daftar $k.SumbuPenentuGolongan}}</dd></div>
+        <div><dt>Sumbu penentu urutan pasangan</dt><dd>{{$.Daftar $k.SumbuPenentuPasangan}} (lawan banding: <a href="#kasus-{{$k.Pasangan}}">{{($.Kasus $k.Pasangan).Nama}}</a>)</dd></div>
+        <div><dt>Rentang antarpenilai</dt><dd>{{with $k.Agregat.RentangIndeks}}{{indeks .Min}} sampai {{indeks .Maks}}{{else}}belum tersedia (satu penilai){{end}}</dd></div>
+        <div><dt>Rentang antarbobot</dt><dd>{{indeks $k.KepekaanBobot.Min}} sampai {{indeks $k.KepekaanBobot.Maks}}; golongan tetap {{persen $k.KepekaanBobot.GolonganTetap}}</dd></div>
+      </dl>
+      <p class="dampak" aria-live="polite"></p>
+      <button type="button" class="tombol kecil perlu-skrip" data-salin="{{$k.ID}}" hidden>Salin JSON Kasus</button>
+    </article>
+  {{end}}
+  </div>
+</section>
+
+<section id="pasangan" class="lebar">
+  <div class="judul-seksi">
+    <h2><span class="nomor">04</span> Pasangan pembanding</h2>
+    <p>Skor kedua sisi disandingkan per sumbu. Titik balik adalah jumlah perubahan skor satu poin paling sedikit yang menghapus selisih urutan. Dua pasangan penguji sengaja ditulis untuk menantang rubrik.</p>
+  </div>
+  <div class="daftar-pasangan">
+  {{range $p := .Data.Pasangan}}
+    <article class="beda">
+      <header>
+        <div class="sisi-fokal"><h3><a href="#kasus-{{$p.Fokal}}">{{($.Kasus $p.Fokal).Nama}}</a></h3><p class="mono">{{indeks $p.IndeksFokal}}</p></div>
+        <div class="sisi-perangkat"><h3><a href="#kasus-{{$p.Lawan}}">{{($.Kasus $p.Lawan).Nama}}</a></h3><p class="mono">{{indeks $p.IndeksLawan}}</p></div>
+      </header>
+      <div class="gulir">
+        <table>
+          <caption class="sr">Selisih skor per sumbu</caption>
+          <thead><tr><th scope="col">Sisi fokal</th><th scope="col">Sumbu</th><th scope="col">Sisi perangkat</th><th scope="col">Selisih</th></tr></thead>
+          <tbody>
+            {{range $.Selisih $p}}
+            <tr class="{{.Arah}}">
+              <td class="kiri"><span class="mono">{{.Fokal}}</span><span class="ukur"><i style="width: {{tinggi .Fokal}}"></i></span></td>
+              <th scope="row"><span class="mono">{{.Kode}}</span> {{.Nama}}</th>
+              <td class="kanan"><span class="ukur"><i style="width: {{tinggi .Lawan}}"></i></span><span class="mono">{{.Lawan}}</span></td>
+              <td class="arah"><span class="mono">{{if gt .Beda 0}}+{{end}}{{.Beda}}</span> {{.Arah}}</td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+      <dl class="rinci">
+        <div><dt>Titik balik</dt><dd>{{$p.TitikBalik}} poin</dd></div>
+        <div><dt>Urutan bertahan</dt><dd>{{persen $p.BobotBertahan}} kombinasi bobot</dd></div>
+        <div><dt>Sumbu penentu urutan</dt><dd>{{$.Daftar $p.SumbuPenentuPasangan}}</dd></div>
+      </dl>
+    </article>
+  {{end}}
+  </div>
+</section>
+
+<section id="kalkulator" class="lebar">
+  <div class="judul-seksi">
+    <h2><span class="nomor">05</span> Kalkulator rubrik Borgmann</h2>
+    <p>Setiap penggeser bergerak dari kutub praktik fokal (-1.00) ke kutub perangkat (+1.00) dalam lima langkah yang setara dengan skor {{.Data.Skala.Min}} sampai {{.Data.Skala.Maks}}.</p>
+  </div>
+  <noscript>
+    <p class="catatan-metode">Kalkulator memerlukan JavaScript. Perhitungan manual: tentukan posisi tiap sumbu pada skala -1 sampai +1 menurut matriks pada bagian 01, lalu rata-ratakan kedelapannya.</p>
+  </noscript>
+  <div class="gulir">
+    <table class="ambang">
+      <caption>Golongan menurut indeks</caption>
+      <thead><tr>{{range .Data.Golongan}}<th scope="col">{{.Nama}}</th>{{end}}</tr></thead>
+      <tbody><tr>{{range .Data.Golongan}}<td class="mono">{{if .Inklusif}}≤{{else}}&lt;{{end}} {{indeks .BatasAtas}}</td>{{end}}</tr></tbody>
+    </table>
+  </div>
+
+  <div class="meja perlu-skrip" hidden>
+    <div class="meja-masukan">
+      <p class="intip" aria-hidden="true"></p>
+      <form id="form-kalkulator" class="panel">
+        {{range .Kelompok}}
+        <fieldset class="{{.Nama}}">
+          <legend>Sumbu {{.Nama}}</legend>
+          {{range .Sumbu}}
+          <div class="geser">
+            <label for="geser-{{.Kode}}"><span class="mono">{{$.Kode .Kode}}</span> {{.Nama}}</label>
+            <output for="geser-{{.Kode}}" data-untuk="{{.Kode}}">+0.00 · skor 2/4</output>
+            <input type="range" id="geser-{{.Kode}}" name="{{.Kode}}" min="-2" max="2" step="1" value="0">
+            <span class="ujung">{{($.Kutub .Kode).Fokal}}</span>
+            <span class="ujung">{{($.Kutub .Kode).Perangkat}}</span>
+          </div>
+          {{end}}
+        </fieldset>
+        {{end}}
+      </form>
+      <div class="gulir">
+        <table class="buang">
+          <caption>Uji buang satu sumbu atas isian ini</caption>
+          <thead><tr><th scope="col">Sumbu dilepas</th><th scope="col">Indeks</th><th scope="col">Golongan</th></tr></thead>
+          <tbody id="hasil-buang"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel hasil">
+      <h3>Hasil evaluasi</h3>
+      <p class="catatan" id="hasil-sumber">Isian manual</p>
+      <p class="besar" id="hasil-indeks" aria-live="polite">+0.00</p>
+      <div class="jarum" aria-hidden="true"><i id="hasil-jarum"></i></div>
+      <div class="skala-angka"><span><b>-1</b> Fokal</span><span><b>0</b></span><span>Perangkat <b>+1</b></span></div>
+      <dl class="rinci">
+        <div><dt>Klasifikasi</dt><dd id="hasil-klasifikasi"></dd></div>
+        <div><dt>Golongan</dt><dd id="hasil-golongan"></dd></div>
+        <div><dt>Keterlibatan</dt><dd class="mono" id="hasil-libat"></dd></div>
+        <div><dt>Ketersediaan</dt><dd class="mono" id="hasil-sedia"></dd></div>
+        <div><dt>Golongan tetap</dt><dd class="mono" id="hasil-tetap"></dd></div>
+        <div><dt>Sumbu penentu</dt><dd id="hasil-penentu"></dd></div>
+      </dl>
+      <div class="hasil-aksi">
+        <select id="contoh" aria-label="Muat dari Kasus">
+          <option value="">Muat dari Kasus...</option>
+          {{range .Terurut}}<option value="{{.ID}}">{{.Nama}}</option>{{end}}
+        </select>
+        <button type="button" class="tombol kecil" id="reset">Reset (0.00)</button>
+        <button type="button" class="tombol kecil" id="salin-ringkasan">Salin Ringkasan Skor</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="keterbatasan" class="lebar">
+  <div class="judul-seksi">
+    <h2><span class="nomor">06</span> Keterbatasan</h2>
+    <p>Batas klaim yang dapat ditarik dari instrumen ini.</p>
+  </div>
+  <dl class="batas">
+    <div><dt>Status data</dt><dd>{{.Data.StatusData}}</dd></div>
+    <div><dt>Penyusun tunggal</dt><dd>Kasus dan rubrik disusun oleh orang yang sama, sehingga kesesuaian hasil dengan dugaan bukan bukti validitas rubrik.</dd></div>
+    <div><dt>Skala peringkat</dt><dd>Skor 0 sampai 4 adalah peringkat; rata-rata mengandaikan jarak antarangka yang setara.</dd></div>
+    <div><dt>Sumber sumbu</dt><dd>Empat sumbu ketersediaan bertolak dari rumusan Borgmann sebagaimana dikutip Brey (1997); empat sumbu keterlibatan adalah operasionalisasi penyusun. Rujukan belum dicocokkan langsung ke teks Borgmann.</dd></div>
+    <div><dt>Pemakaian</dt><dd>Program ini bukan alat untuk menilai kehidupan orang sungguhan.</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer>
+  <div class="lebar">
+    <p class="mono">{{.Data.Penulis}} · v{{.Data.Versi}}</p>
+    <dl class="rinci">
+      <div><dt>Kode Go</dt><dd>MIT License</dd></div>
+      <div><dt>Rubrik dan dataset</dt><dd><a href="{{.Data.LisensiURL}}">{{.Data.Lisensi}}</a></dd></div>
+      <div><dt>Repositori</dt><dd><a href="{{.Data.Repositori}}">{{.Data.Repositori}}</a></dd></div>
+    </dl>
+  </div>
+</footer>
+
+<p class="sr" id="umumkan" aria-live="polite"></p>
+<script type="application/json" id="data-rubrik">{{.Kalkulator}}</script>
+<script>{{.Aplikasi}}</script>
+</body>
+</html>

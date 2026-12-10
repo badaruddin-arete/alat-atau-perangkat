@@ -1,0 +1,9 @@
+# Hasil build Go
+/alat-atau-perangkat
+*.exe
+*.test
+*.out
+coverage.*
+
+# Artefak situs (dibangun dengan: go run . situs)
+/_site/

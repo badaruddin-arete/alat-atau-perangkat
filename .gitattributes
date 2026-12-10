@@ -1,0 +1,3 @@
+# Akhir baris LF di semua platform: uji membandingkan keluaran program byte demi byte.
+* text=auto eol=lf
+*.png binary
